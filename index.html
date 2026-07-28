@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamX OTT</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    z-index:100;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#e50914;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#e50914;
+}
+
+.search{
+    padding:10px 15px;
+    border:none;
+    border-radius:30px;
+    width:220px;
+    outline:none;
+}
+
+.hero{
+    height:90vh;
+    background:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80") center/cover;
+    display:flex;
+    align-items:center;
+    margin-top:70px;
+}
+
+.overlay{
+    background:rgba(0,0,0,.65);
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px;
+}
+
+.overlay h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.overlay p{
+    max-width:600px;
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+button{
+    width:180px;
+    padding:15px;
+    background:#e50914;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff2a34;
+}
+
+section{
+    padding:50px;
+}
+
+section h2{
+    margin-bottom:25px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1b1b1b;
+    border-radius:10px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(255,0,0,.4);
+}
+
+.card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.info{
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.info h3{
+    font-size:18px;
+}
+
+.heart{
+    font-size:24px;
+    cursor:pointer;
+    color:white;
+    transition:.3s;
+}
+
+.heart.active{
+    color:red;
+}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup iframe{
+    width:80%;
+    height:500px;
+}
+
+.close{
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:40px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#000;
+    color:#888;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:15px;
+}
+
+.overlay{
+    padding:40px;
+}
+
+.overlay h1{
+    font-size:36px;
+}
+
+.search{
+    width:100%;
+}
+
+.popup iframe{
+    width:95%;
+    height:250px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="logo">Stream<span>X</span></div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Movies</a>
+<a href="#">TV Shows</a>
+<a href="#">My List</a>
+</nav>
+
+<input id="search" class="search" placeholder="Search movies...">
+
+</header>
+
+<div class="hero">
+
+<div class="overlay">
+
+<h1>Avatar: The Way of Water</h1>
+
+<p>
+Experience an epic adventure in Pandora with stunning visuals and breathtaking action.
+</p>
+
+<button id="watch">▶ Watch Trailer</button>
+
+</div>
+
+</div>
+
+<section>
+
+<h2>Trending Now</h2>
+
+<div class="grid" id="movies">
+
+<div class="card">
+<img src="https://picsum.photos/300/450?1">
+<div class="info">
+<h3>Avatar</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?2">
+<div class="info">
+<h3>Interstellar</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?3">
+<div class="info">
+<h3>Joker</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?4">
+<div class="info">
+<h3>Batman</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?5">
+<div class="info">
+<h3>Inception</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?6">
+<div class="info">
+<h3>Thor</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?7">
+<div class="info">
+<h3>Doctor Strange</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300/450?8">
+<div class="info">
+<h3>Iron Man</h3>
+<div class="heart">❤</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 StreamX OTT Platform
+</footer>
+
+<div class="popup" id="popup">
+
+<div class="close" id="close">✖</div>
+
+<iframe id="frame"
+src="https://www.youtube.com/embed/d9MyW72ELq0"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<script>
+
+// Search
+
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",function(){
+
+const value=this.value.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+
+const title=card.querySelector("h3").innerText.toLowerCase();
+
+card.style.display=title.includes(value)?"block":"none";
+
+});
+
+});
+
+// Favorite
+
+document.querySelectorAll(".heart").forEach(btn=>{
+
+btn.onclick=()=>btn.classList.toggle("active");
+
+});
+
+// Trailer Popup
+
+const popup=document.getElementById("popup");
+
+document.getElementById("watch").onclick=()=>{
+
+popup.style.display="flex";
+
+}
+
+document.getElementById("close").onclick=()=>{
+
+popup.style.display="none";
+
+document.getElementById("frame").src=document.getElementById("frame").src;
+
+}
+
+window.onclick=e=>{
+
+if(e.target===popup){
+
+popup.style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
